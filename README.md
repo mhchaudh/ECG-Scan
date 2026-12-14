@@ -1,46 +1,27 @@
 # ECG Scan
 
-Digitizing paper ECGs into waveform data.
+A web application for converting paper ECG images into digital 12-lead waveform records. Built as a capstone with the University of Alberta's Department of Medicine.
 
-**University of Alberta · Department of Medicine · Capstone project**
+<img src="https://raw.githubusercontent.com/mhchaudh/Portfolio-2/main/public/ECGScan.png" alt="ECG Scan application preview" width="100%">
 
-`React` `Flask` `Python` `YOLOv7` `OpenCV` `WFDB`
+## How it works
 
-## The workflow
+Users photograph or upload an ECG, confirm the image and send it to a Flask API. A Python pipeline detects regions using YOLOv7, extracts waveform data with OpenCV and produces WFDB signal records. The frontend supports scan history and comparisons.
 
-```text
-Camera / image upload
-        |
-        v
-Image confirmation and cropping
-        |
-        v
-Flask API -> region detection -> waveform extraction
-        |
-        v
-WFDB signal records -> scan history / comparison
-```
+I worked on the React capture and upload components, backend integration and Selenium tests, and served as Scrum Master for our seven-person team.
 
-The application supports image capture and drag-and-drop uploads, scan history backed by IndexedDB, and ECG comparison. The Python pipeline extracts 12-lead waveform data from ECG images.
+<details>
+<summary>Software architecture</summary>
 
-<img src="docs/images/softwareArchitecture.png" alt="Project software architecture diagram" width="850">
+<img src="docs/images/softwareArchitecture.png" alt="Original project architecture diagram" width="100%">
 
-## My contributions
+</details>
 
-I worked on React capture and upload components, integration with the Flask computer vision pipeline, and Selenium end-to-end tests. As Scrum Master, I coordinated sprints for our seven-person team.
+**Stack:** React, Vite, Flask, SQLAlchemy, Python, YOLOv7, OpenCV, NumPy, PyTorch, WFDB, Selenium.
 
-## Stack
+## Development
 
-| Area | Tools |
-| --- | --- |
-| Frontend | React, JavaScript, Vite, Material UI, IndexedDB |
-| Backend | Flask, SQLAlchemy, Flask-Migrate |
-| Signal processing | YOLOv7, OpenCV, NumPy, PyTorch, WFDB |
-| Testing | Selenium, Jest |
-
-## Local development
-
-Use Python 3.10 for compatibility with the image conversion dependencies.
+Python 3.10 is recommended for the image conversion dependencies.
 
 ```bash
 cd backend
@@ -53,7 +34,7 @@ flask --app run.py db upgrade
 python3 run.py
 ```
 
-On Windows, activate with `venv\Scripts\activate`. Run migration initialization only for a fresh migration directory.
+Initialize migrations only if the migration directory does not exist. On Windows, activate the environment using `venv\Scripts\activate`.
 
 In a separate terminal:
 
@@ -63,10 +44,10 @@ npm install
 npm run dev
 ```
 
-Open the URL printed by Vite. For the standalone image conversion pipeline, see its [setup notes](backend/ECGenius/utils/image_converter/README.md).
+Open the URL printed by Vite.
 
-## Documentation
+## Project documentation
 
-[Project requirements](docs/projectRequirements.md) · [Software design](docs/softwareDesign.md) · [UI design](docs/UX-UI-design.md)
+[Requirements](docs/projectRequirements.md) · [Software design](docs/softwareDesign.md) · [UI design](docs/UX-UI-design.md) · [Image conversion setup](backend/ECGenius/utils/image_converter/README.md)
 
-This is an academic prototype, not a validated clinical diagnostic device.
+Academic prototype; not a validated clinical diagnostic device.
